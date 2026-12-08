@@ -57,7 +57,7 @@ public:
 };
 
 
-//this is the tabulation methos
+//this is the tabulation method for this
 class Solution {
 public:
     int cherryPickup(vector<vector<int>>& grid) {
