@@ -28,3 +28,36 @@ int maxProfit(vector<int> &values, vector<int> &weights, int n, int w)
 	vector<vector<int>>dp(n,vector<int>(w+1,-1));
 	return knapsack(n-1,w,values,weights,dp);
 }
+
+
+
+//optimized solution for this 
+
+int maxProfit(vector<int> &values, vector<int> &weights, int n, int w)
+{
+    vector<int> prev(w + 1, 0), curr(w + 1, 0);
+
+    for(int wt = weights[0]; wt <= w; wt++)
+        prev[wt] = values[0];
+
+    for(int idx = 1; idx < n; idx++)
+    {
+        for(int wt = 1; wt <= w; wt++)
+        {
+            int nottake = prev[wt];
+
+            int take = 0;
+            if(weights[idx] <= wt)
+            {
+                take = values[idx] +
+                       prev[wt - weights[idx]];
+            }
+
+            curr[wt] = max(take, nottake);
+        }
+
+        prev = curr;
+    }
+
+    return prev[w];
+}
